@@ -12,6 +12,27 @@
     @media(max-width:900px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{padding:35px}.hero-inner{grid-template-columns:1.2fr .8fr}.nav-links{gap:14px}.benefits{gap:12px}}
     @media(max-width:640px){.wrap{padding:0 16px}.nav{min-height:65px;gap:8px}.brand{font-size:17px}.nav-links{display:none}.nav>.btn{font-size:12px;padding:10px 12px}.hero{padding:20px 0 12px}.hero-inner{grid-template-columns:1fr;border-radius:22px}.hero-copy{padding:29px 24px 8px}.hero-copy p{font-size:15px;margin-bottom:20px}.hero-art{min-height:0;padding:6px 24px 19px}.hero-art img{max-width:270px}.hero-actions .btn{font-size:13px;padding:12px 13px}.benefits{grid-template-columns:1fr;gap:12px;padding:14px 0 20px}.benefit-icon{width:35px;height:35px;font-size:16px}.section{padding:32px 0}.section-heading{display:block;margin-bottom:18px}.section-heading p{margin-top:8px}.catalog{grid-template-columns:1fr;gap:17px}.details,.steps{grid-template-columns:1fr}.info-card{padding:22px}.cta{flex-direction:column;align-items:start;padding:23px}.cta .btn{width:100%}.footer-inner{align-items:start;flex-direction:column}.floating-wa{right:15px;bottom:15px;width:50px;height:50px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+    /* Visor de fotos ampliadas */
+    .product .slides img{cursor:zoom-in;-webkit-user-drag:none;user-select:none}
+    .product .slides img:focus-visible{outline:3px solid #6a9422;outline-offset:-4px}
+    .zoom-hint{position:absolute;top:8px;right:8px;background:#ffffffed;color:var(--ink);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:750;pointer-events:none;display:flex;align-items:center;gap:4px}
+    .zoom-hint svg{width:15px;height:15px}
+    .photo-viewer{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:transparent;color:white;overflow:hidden}
+    .photo-viewer::backdrop{background:rgba(0,0,0,.91)}
+    .photo-viewer[open]{display:flex;justify-content:center;align-items:stretch}
+    .viewer-content{width:min(100%,1400px);height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px 18px 20px;pointer-events:none}
+    .viewer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:auto}
+    .viewer-title{font-size:clamp(14px,2.4vw,21px);font-weight:750;margin:0}
+    .viewer-button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff66;background:#282828;color:white;display:grid;place-items:center;font-size:30px;line-height:1;padding:0;pointer-events:auto}
+    .viewer-button:hover{background:#505050}
+    .viewer-button[hidden]{display:none}
+    .viewer-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr);align-items:center;gap:12px;min-width:0;min-height:0;overflow:hidden}
+    .viewer-image{grid-column:2;grid-row:1;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;pointer-events:auto;user-select:none;-webkit-user-drag:none}
+    .viewer-prev{grid-column:1;grid-row:1}.viewer-next{grid-column:3;grid-row:1}
+    .viewer-caption{text-align:center;font-size:13px;color:#ddd;pointer-events:auto}
+    body.photo-viewer-open{overflow:hidden}
+    @media(max-width:640px){.viewer-content{padding:12px 8px 18px;gap:8px}.viewer-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0}.viewer-image{grid-column:1;grid-row:1}.viewer-prev,.viewer-next{grid-column:1;grid-row:1;z-index:1;background:#222d}.viewer-prev{justify-self:start}.viewer-next{justify-self:end}.viewer-button{width:40px;height:40px}}
   </style>
 </head>
 <body>
@@ -26,27 +47,27 @@
   <main id="inicio" class="wrap">
     <section class="hero"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">Productos con tecnología QR</span><h1>Pequeños detalles.<br><span>Grandes conexiones.</span></h1><p>Lleva tu información, tus redes o un enlace especial a cualquier lugar con nuestros productos con código QR.</p><div class="hero-actions"><a class="btn btn-light" href="#productos">Explorar productos ↓</a><a class="btn btn-outline whatsapp" data-message="Hola, tengo una pregunta sobre sus productos con QR." href="https://wa.me/573180501356" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div><div class="hero-art"><img src="imgs/imagenes/portada.svg" alt="Ilustración de productos con código QR"></div></div></section>
     <div class="benefits"><div class="benefit"><div class="benefit-icon" aria-hidden="true">↗</div><div><strong>QR dinámico</strong><small>Disponible en productos seleccionados</small></div></div><div class="benefit"><div class="benefit-icon" aria-hidden="true">◷</div><div><strong>Entregas de 2 a 3 días</strong><small>Personalizados: de 5 a 6 días</small></div></div><div class="benefit"><div class="benefit-icon" aria-hidden="true">◎</div><div><strong>Envíos a toda Colombia</strong><small>Pedidos directamente por WhatsApp</small></div></div></div>
-    <section id="productos" class="section"><div class="section-heading"><div><span class="eyebrow">Catálogo</span><h2>Encuentra tu próximo QR</h2></div><p>Desliza las imágenes o usa las flechas para explorar cada producto. Todos los precios están en pesos colombianos.</p></div>
+    <section id="productos" class="section"><div class="section-heading"><div><span class="eyebrow">Catálogo</span><h2>Encuentra tu próximo QR</h2></div><p>Haz clic o toca una imagen para ampliarla. Desliza o usa las flechas para ver más fotos. Todos los precios están en pesos colombianos.</p></div>
       <div class="catalog">
         <!-- PARA AÑADIR FOTOS: copia una etiqueta <img> dentro de .slides y cambia src y alt. Las flechas y puntos se actualizan automáticamente. -->
         <article class="product" data-product="Llavero con código QR dinámico" data-price="15000">
-          <div class="gallery" aria-label="Fotos del llavero"><div class="slides"><img src="imgs/imagenes/llavero-1.svg" alt="Llavero con código QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/llavero-2.svg" alt="Llavero con QR, segunda vista de referencia" loading="lazy"></div></div>
+          <div class="gallery" aria-label="Fotos del llavero"><div class="slides"><img src="imgs/imagenes/llave3a.jpg" alt="Llavero con código QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/cruz3.jpg" alt="Llavero con QR, segunda vista de referencia" loading="lazy"></div></div>
           <div class="product-info"><span class="tag">QR dinámico</span><h3>Llavero con código QR dinámico</h3><p class="description">Lleva un enlace, tu contacto o tus redes siempre contigo.</p><div class="price">$15.000 <small>COP</small></div><div class="shipping-time">◷ Entrega estimada: 2–3 días</div><a class="btn btn-primary buy" href="https://wa.me/573180501356" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg> Comprar por WhatsApp</a></div>
         </article>
         <article class="product" data-product="Cuadro con código QR dinámico inmerso" data-price="40000">
-          <div class="gallery" aria-label="Fotos del cuadro"><div class="slides"><img src="imgs/imagenes/cuadro-1.svg" alt="Cuadro con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/cuadro-2.svg" alt="Cuadro con QR, segunda vista de referencia" loading="lazy"></div></div>
+          <div class="gallery" aria-label="Fotos del cuadro"><div class="slides"><img src="imgs/imagenes/clock3.jpg" alt="Cuadro con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/dino3.jpg" alt="Cuadro con QR, segunda vista de referencia" loading="lazy"></div></div>
           <div class="product-info"><span class="tag">QR dinámico</span><h3>Cuadro con código QR dinámico inmerso</h3><p class="description">Un detalle decorativo que conecta espacios físicos con información digital.</p><div class="price">$40.000 <small>COP</small></div><div class="shipping-time">◷ Entrega estimada: 2–3 días</div><a class="btn btn-primary buy" href="https://wa.me/573180501356" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg> Comprar por WhatsApp</a></div>
         </article>
         <article class="product" data-product="Mouse pad con código QR dinámico" data-price="25000">
-          <div class="gallery" aria-label="Fotos del mouse pad"><div class="slides"><img src="imgs/imagenes/mousepad-1.svg" alt="Mouse pad con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/mousepad-2.svg" alt="Mouse pad con QR, segunda vista de referencia" loading="lazy"></div></div>
+          <div class="gallery" aria-label="Fotos del mouse pad"><div class="slides"><img src="imgs/imagenes/gta.png" alt="Mouse pad con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/Lobo invernal con código QR.png" alt="Mouse pad con QR, segunda vista de referencia" loading="lazy"></div></div>
           <div class="product-info"><span class="tag">QR dinámico</span><h3>Mouse pad con código QR dinámico</h3><p class="description">Un accesorio de escritorio con acceso directo a un enlace digital.</p><div class="price">$25.000 <small>COP</small></div><div class="shipping-time">◷ Entrega estimada: 2–3 días</div><a class="btn btn-primary buy" href="https://wa.me/573180501356" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg> Comprar por WhatsApp</a></div>
         </article>
         <article class="product" data-product="Mouse pad personalizado con código QR dinámico" data-price="45000">
-          <div class="gallery" aria-label="Fotos del mouse pad personalizado"><div class="slides"><img src="imgs/imagenes/personalizado-1.svg" alt="Mouse pad personalizado con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/personalizado-2.svg" alt="Mouse pad personalizado, segunda vista de referencia" loading="lazy"></div></div>
+          <div class="gallery" aria-label="Fotos del mouse pad personalizado"><div class="slides"><img src="imgs/imagenes/Neon Miami Sunset Car Mouse Pad.png" alt="Mouse pad personalizado con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/Galactic Warrior Energy Mouse Pad.png" alt="Mouse pad personalizado, segunda vista de referencia" loading="lazy"></div></div>
           <div class="product-info"><span class="tag">Personalizado · QR dinámico</span><h3>Mouse pad personalizado con código QR dinámico</h3><p class="description">Personaliza tu espacio con un diseño propio y un código QR.</p><div class="price">$45.000 <small>COP</small></div><div class="shipping-time">◷ Entrega estimada: 5–6 días</div><a class="btn btn-primary buy" href="https://wa.me/573180501356" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg> Comprar por WhatsApp</a></div>
         </article>
         <article class="product" data-product="Sticker de código QR" data-price="4000">
-          <div class="gallery" aria-label="Fotos del sticker"><div class="slides"><img src="imgs/imagenes/sticker-1.svg" alt="Sticker con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/sticker-2.svg" alt="Sticker con QR, segunda vista de referencia" loading="lazy"></div></div>
+          <div class="gallery" aria-label="Fotos del sticker"><div class="slides"><img src="imgs/imagenes/QR Code Between Fingers.png" alt="Sticker con QR, imagen de referencia" loading="lazy"><img src="imgs/imagenes/QR Code Sticker in Hand.png" alt="Sticker con QR, segunda vista de referencia" loading="lazy"></div></div>
           <div class="product-info"><span class="tag">Sticker QR</span><h3>Sticker de código QR</h3><p class="description">Una opción práctica para identificar objetos, compartir información o mostrar un enlace.</p><div class="price">$4.000 <small>COP</small></div><div class="shipping-time">◷ Entrega estimada: 2–3 días</div><a class="btn btn-primary buy" href="https://wa.me/573180501356" target="_blank" rel="noopener"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg> Comprar por WhatsApp</a></div>
         </article>
       </div>
@@ -60,6 +81,21 @@
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> QR a tu manera</span><span>Barranquilla, Colombia · Envíos nacionales</span></div></footer>
   <a class="floating-wa whatsapp" data-message="Hola, me interesa conocer sus productos con QR." href="https://wa.me/573180501356" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg class="wa-icon" aria-hidden="true"><use href="#wa"/></svg></a>
+  <!-- Visor de imágenes de los productos -->
+  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-content">
+      <div class="viewer-header">
+        <h2 id="viewer-title" class="viewer-title">Foto del producto</h2>
+        <button type="button" class="viewer-button viewer-close" aria-label="Cerrar imagen" autofocus>×</button>
+      </div>
+      <div class="viewer-stage">
+        <button type="button" class="viewer-button viewer-prev" aria-label="Foto anterior">‹</button>
+        <img class="viewer-image" alt="">
+        <button type="button" class="viewer-button viewer-next" aria-label="Foto siguiente">›</button>
+      </div>
+      <p class="viewer-caption" aria-live="polite"></p>
+    </div>
+  </dialog>
   <script>
     // CONFIGURACIÓN: número de WhatsApp con indicativo de Colombia.
     const WHATSAPP = '573180501356';
@@ -85,6 +121,75 @@
       let frame; slides.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{index=Math.max(0,Math.min(photos.length-1,Math.round(slides.scrollLeft/slides.clientWidth)));update();});},{passive:true});
       gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowLeft'?-1:1));}});
     });
+
+    // Ampliar cualquier imagen del catálogo, incluidas las que se añadan al HTML.
+    (() => {
+      const viewer = document.querySelector('#photo-viewer');
+      const image = viewer.querySelector('.viewer-image');
+      const title = viewer.querySelector('.viewer-title');
+      const caption = viewer.querySelector('.viewer-caption');
+      const previous = viewer.querySelector('.viewer-prev');
+      const next = viewer.querySelector('.viewer-next');
+      const close = viewer.querySelector('.viewer-close');
+      let photos = [], index = 0, trigger = null;
+      const show = i => {
+        index = (i + photos.length) % photos.length;
+        const photo = photos[index];
+        image.src = photo.currentSrc || photo.src;
+        image.alt = photo.alt;
+        caption.textContent = `${index + 1} / ${photos.length}`;
+        previous.hidden = next.hidden = photos.length < 2;
+      };
+      const open = photo => {
+        trigger = photo;
+        photos = [...photo.closest('.slides').querySelectorAll('img')];
+        title.textContent = photo.closest('.product').dataset.product || 'Foto del producto';
+        show(photos.indexOf(photo));
+        viewer.showModal();
+        document.body.classList.add('photo-viewer-open');
+        close.focus();
+      };
+      document.querySelectorAll('.product .gallery').forEach(gallery => {
+        const slides = gallery.querySelector('.slides');
+        const hint = document.createElement('span');
+        hint.className = 'zoom-hint';
+        hint.setAttribute('aria-hidden','true');
+        hint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6M7 10h6m-3-3v6"/></svg> Ampliar';
+        gallery.append(hint);
+        let start = null, moved = false;
+        slides.addEventListener('pointerdown', e => { start = {x:e.clientX,y:e.clientY}; moved = false; });
+        slides.addEventListener('pointermove', e => {
+          if(start && Math.hypot(e.clientX-start.x,e.clientY-start.y)>10) moved = true;
+        });
+        slides.addEventListener('pointerup', () => { start = null; });
+        slides.addEventListener('pointercancel', () => { start = null; moved = true; });
+        slides.querySelectorAll('img').forEach(photo => {
+          photo.tabIndex = 0;
+          photo.setAttribute('role','button');
+          photo.setAttribute('aria-label','Ampliar imagen: '+photo.alt);
+          photo.setAttribute('aria-haspopup','dialog');
+          photo.draggable = false;
+          photo.addEventListener('click', () => { if(!moved) open(photo); });
+          photo.addEventListener('keydown', e => {
+            if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(photo); }
+          });
+        });
+      });
+      previous.addEventListener('click', () => show(index-1));
+      next.addEventListener('click', () => show(index+1));
+      close.addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => { if(e.target===viewer) viewer.close(); });
+      viewer.addEventListener('keydown', e => {
+        if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+          e.preventDefault(); show(index+(e.key==='ArrowLeft'?-1:1));
+        }
+      });
+      viewer.addEventListener('close', () => {
+        document.body.classList.remove('photo-viewer-open');
+        image.removeAttribute('src');
+        if(trigger) trigger.focus({preventScroll:true});
+      });
+    })();
     document.querySelector('#copy-number').addEventListener('click',async()=>{
       const number=document.querySelector('#payment-number').textContent.trim();
       const status=document.querySelector('#copy-status');
